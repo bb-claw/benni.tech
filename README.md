@@ -1,20 +1,26 @@
 # benni.tech
 
-Plain static site: hand-written HTML + one CSS file. No build step, no
-JavaScript, no web fonts, no external requests.
+Plain static site: hand-written HTML + three alternative CSS themes. No build
+step, no JavaScript, no web fonts, no external requests.
 
 ```
-index.html              first page: intro, dated notes (fefe-style), article list
+index.html              first page: intro, Mini Feed (3 items), changelog link
 cv/ projects/ bookmarks/ contact/   one index.html each (clean URLs)
 articles/<slug>/        old blog posts (2021, converted from Hugo; same URLs)
 about/                  redirect from the old Hugo /about/ page to /contact/
-style.css               all styling; colours are CSS variables at the top (light + dark)
+pub/                    flat file dump (shared via bin/dump_pub.sh)
+style-clean.css         default theme; colours are CSS variables at the top (light + dark)
+style-mono.css          terminal/monospace theme
+style-brutal.css        brutalist theme
 ping.txt                "ok\n" — tiny connectivity-check endpoint
+bin/                    local tooling scripts (not deployed)
+config/                 nginx config consumed by the server setup (not deployed)
 ```
 
 ## Add a note
 
-Add one `<li>` at the top of the Notes list in `index.html`:
+Add one `<li>` at the top of the Mini Feed list in `index.html` and remove the
+oldest so exactly 3 remain:
 
 ```html
 <li><span class="date">2026-10-06</span> Text of the note. <a href="...">link</a></li>
@@ -36,7 +42,7 @@ python3 -m http.server 8000   # or: busybox httpd -f -p 8000
 Copy the files to any static web server document root, e.g.:
 
 ```sh
-rsync -av --delete --exclude .git --exclude README.md --exclude LICENSE ./ user@host:/var/www/benni.tech/
+rsync -av --delete --exclude .git --exclude README.md --exclude LICENSE --exclude bin/ --exclude config/ ./ user@host:/var/www/benni.tech/
 ```
 
 ## Use as an Internet check
