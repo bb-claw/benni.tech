@@ -42,7 +42,7 @@ python3 -m http.server 8000   # or: busybox httpd -f -p 8000
 Copy the files to any static web server document root, e.g.:
 
 ```sh
-rsync -av --delete --exclude .git --exclude README.md --exclude LICENSE --exclude bin/ --exclude config/ ./ user@host:/var/www/benni.tech/
+rsync -av --delete --exclude .git --exclude README.md --exclude LICENSE --exclude CLAUDE.md --exclude .githooks/ --exclude bin/ --exclude config/ ./ user@host:/var/www/benni.tech/
 ```
 
 ## Use as an Internet check
